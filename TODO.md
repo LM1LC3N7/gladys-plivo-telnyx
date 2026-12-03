@@ -74,3 +74,4 @@
 ## Next patch
 
 - Review r1 minors (`_lots/lot27/reviews/plivo-telnyx-r1.md`): Telnyx 400/401/403/404/422 are taken from the error catalogue, not from the send-message page (at most one SMS under-counted, never resent); an entry stays in /data after a late refusal (`src/app.js:604-612`, add a `save()`); Telnyx `parts` can reach 25 while the code stops at 20; the check button can wait behind a send (20 s timeout).
+- `test/realclock.test.js`: `budget: 55_000` at ×9600 leaves ~5.7 ms of real time, so under load the first send is refused "time" and the test crashes on `requests[0]` (seen in bird-sms r1 and clickatell r1). Give a real budget (e.g. `6 * 60 * 60_000`) and assert the sends happened before reading them. Test only, no effect on users.
