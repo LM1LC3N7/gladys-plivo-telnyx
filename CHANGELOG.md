@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-03
+
 ### Added
 
 - The scene action "Send an SMS (Plivo / Telnyx)": a text to some or all of
@@ -34,4 +36,5 @@ the notes of the version's GitHub Release.
 - Numbers masked in the logs; credentials never logged nor kept in `/data`.
 - `THIRD_PARTY_NOTICES.md`, shipped in the image with `LICENSE`.
 
-[Unreleased]: https://github.com/LM1LC3N7/gladys-plivo-telnyx/commits/main
+[Unreleased]: https://github.com/LM1LC3N7/gladys-plivo-telnyx/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/LM1LC3N7/gladys-plivo-telnyx/releases/tag/v0.1.1

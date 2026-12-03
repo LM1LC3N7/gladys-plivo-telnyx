@@ -1,6 +1,6 @@
 {
   "name": "gladys-plivo-telnyx",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Send SMS from Gladys Assistant scenes through Plivo or Telnyx (one provider at a time). Unofficial.",
   "type": "module",
