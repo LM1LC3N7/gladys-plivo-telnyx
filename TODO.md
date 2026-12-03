@@ -70,3 +70,7 @@
       error format `{ errors: [{ code }] }` is assumed).
 - [ ] Whether Telnyx refuses a `type: "SMS"` with an alphanumeric sender in
       some countries (the module does not choose for the user).
+
+## Next patch
+
+- Review r1 minors (`_lots/lot27/reviews/plivo-telnyx-r1.md`): Telnyx 400/401/403/404/422 are taken from the error catalogue, not from the send-message page (at most one SMS under-counted, never resent); an entry stays in /data after a late refusal (`src/app.js:604-612`, add a `save()`); Telnyx `parts` can reach 25 while the code stops at 20; the check button can wait behind a send (20 s timeout).
