@@ -1,0 +1,374 @@
+[
+  {
+    "name": "cap: window halved",
+    "file": "src/app.js",
+    "from": "mono - s.mono < CAP_WINDOW",
+    "to": "mono - s.mono < CAP_WINDOW / 2"
+  },
+  {
+    "name": "cap: a send that may have left given back",
+    "file": "src/app.js",
+    "from": "if (err.sent !== 'maybe') this.release(entry);",
+    "to": "this.release(entry);"
+  },
+  {
+    "name": "cap: a send that surely failed kept",
+    "file": "src/app.js",
+    "from": "if (err.sent !== 'maybe') this.release(entry);",
+    "to": ""
+  },
+  {
+    "name": "cap: future /data date dropped",
+    "file": "src/app.js",
+    "from": "const age = Math.max(0, wall - itemWall);\n      if (age >= CAP_WINDOW) continue;",
+    "to": "const age = wall - itemWall;\n      if (age < 0 || age >= CAP_WINDOW) continue;"
+  },
+  {
+    "name": "cap: counted after the request",
+    "file": "src/app.js",
+    "from": "    this.sends.push(entry);\n    const saved = await this.save();",
+    "to": "    const saved = await this.save();\n    this.sends.push(entry);"
+  },
+  {
+    "name": "numbers: action numbers not checked against the list",
+    "file": "src/app.js",
+    "from": "if (numbers.some((n) => !config.recipients.includes(n))) throw new NotSent('not_listed');",
+    "to": ""
+  },
+  {
+    "name": "numbers: list not read again before the request",
+    "file": "src/app.js",
+    "from": "if (!late && !config.recipients.includes(to)) late = 'not_listed';",
+    "to": ""
+  },
+  {
+    "name": "numbers: national accepted",
+    "file": "src/phone.js",
+    "from": "else if (/^0\\d{6,14}$/.test(compact)) throw new PhoneError('national', masked);",
+    "to": "else if (/^0\\d{6,14}$/.test(compact)) digits = compact.slice(1);"
+  },
+  {
+    "name": "refusal: not checked",
+    "file": "src/app.js",
+    "from": "if (!button && this.isRefused(credentialsOf(config))) return 'refused';",
+    "to": ""
+  },
+  {
+    "name": "refusal: buttons blocked too",
+    "file": "src/app.js",
+    "from": "if (!button && this.isRefused(",
+    "to": "if (this.isRefused("
+  },
+  {
+    "name": "refusal: never set",
+    "file": "src/app.js",
+    "from": "      this.markRefused(credentialsOf(config));\n    } else if",
+    "to": "      // none\n    } else if"
+  },
+  {
+    "name": "refusal: one mark only compared",
+    "file": "src/app.js",
+    "from": "LABELS.every((l, i) => keyMark(this.salt, credentials, l) === this.refusedMark[i]),",
+    "to": "keyMark(this.salt, credentials, 'a') === this.refusedMark[0],"
+  },
+  {
+    "name": "refusal: lifted by a save without change",
+    "file": "src/app.js",
+    "from": "if (before !== undefined && before !== credentialsOf(this.config) && this.refusedMark) {",
+    "to": "if (before !== undefined && this.refusedMark) {"
+  },
+  {
+    "name": "refusal: 401 of the account route marks",
+    "file": "src/app.js",
+    "from": "if (err.code !== 'refused') this.onFailure(err, config);",
+    "to": "this.onFailure(err, config);"
+  },
+  {
+    "name": "answer: unknown status taken as not sent",
+    "file": "src/http.js",
+    "from": "  throw new SendError(json === undefined ? 'unreadable' : 'unknown_status', {\n    status,\n    sent: 'maybe',",
+    "to": "  throw new SendError(json === undefined ? 'unreadable' : 'unknown_status', {\n    status,\n    sent: 'no',"
+  },
+  {
+    "name": "http: 5xx to a send not maybe",
+    "file": "src/http.js",
+    "from": "if (status >= 500) throw new SendError('server', { status, sent: unknown });",
+    "to": "if (status >= 500) throw new SendError('server', { status });"
+  },
+  {
+    "name": "http: timeout to a send not maybe",
+    "file": "src/http.js",
+    "from": "return new SendError('timeout', { sent: sentIfUnknown });",
+    "to": "return new SendError('timeout', { sent: 'no' });"
+  },
+  {
+    "name": "http: redirect followed",
+    "file": "src/http.js",
+    "from": "redirect: 'manual',",
+    "to": "redirect: 'follow',"
+  },
+  {
+    "name": "http: answer not bounded",
+    "file": "src/http.js",
+    "from": "if (size > limit) {",
+    "to": "if (false) {"
+  },
+  {
+    "name": "pause: not checked",
+    "file": "src/app.js",
+    "from": "    if (this.paused(mono)) return 'paused';\n    for (const issue",
+    "to": "    for (const issue"
+  },
+  {
+    "name": "pause: 5xx does not pause",
+    "file": "src/app.js",
+    "from": "    } else if (err.code === 'server') {\n      this.setPause(PAUSE_MIN * 2 ** this.pause.streak, 'server');",
+    "to": "    } else if (err.code === 'server') {\n      // none"
+  },
+  {
+    "name": "pause: Retry-After ignored",
+    "file": "src/app.js",
+    "from": "this.setPause(err.retryAfter ?? PAUSE_MIN * 2 ** this.pause.streak, 'rate_limited');",
+    "to": "this.setPause(PAUSE_MIN, 'rate_limited');"
+  },
+  {
+    "name": "pause: not bounded above",
+    "file": "src/app.js",
+    "from": "const delay = Math.min(PAUSE_MAX, Math.max(grow ? PAUSE_MIN : 1, ms));",
+    "to": "const delay = Math.max(grow ? PAUSE_MIN : 1, ms);"
+  },
+  {
+    "name": "pause: not restored from /data",
+    "file": "src/app.js",
+    "from": "if (mono + left > this.pause.untilMono) {",
+    "to": "if (false) {"
+  },
+  {
+    "name": "queue: not bounded",
+    "file": "src/app.js",
+    "from": "if (this.waiting >= MAX_QUEUE) throw new NotSent('queue_full');\n\n",
+    "to": "\n"
+  },
+  {
+    "name": "queue: deadline ignored",
+    "file": "src/app.js",
+    "from": "if (deadline - mono < SEND_MARGIN) return 'time';",
+    "to": ""
+  },
+  {
+    "name": "stop: generation not checked before the request",
+    "file": "src/app.js",
+    "from": "if (!this.running || gen !== this.generation) return 'stopped';",
+    "to": "if (false) return 'stopped';"
+  },
+  {
+    "name": "data: send before /data read",
+    "file": "src/app.js",
+    "from": "if (this.dataState === undefined) throw new NotSent('data_pending');\n  }\n\n  restore",
+    "to": "  }\n\n  restore"
+  },
+  {
+    "name": "data: unreadable overwritten",
+    "file": "src/app.js",
+    "from": "if (this.dataState !== 'ok' && this.dataState !== 'missing') return false;",
+    "to": "if (false) return false;"
+  },
+  {
+    "name": "config: blocking issue ignored",
+    "file": "src/app.js",
+    "from": "for (const issue of BLOCKING) if (config.issues.includes(issue)) throw new NotSent(issue);",
+    "to": ""
+  },
+  {
+    "name": "config: getConfig not retried",
+    "file": "src/app.js",
+    "from": "        this.configTimer = this.timers.setTimeout(() => {\n          this.configTimer = undefined;\n          if (this.running && gen === this.generation) this.readConfig(gen);",
+    "to": "        this.configTimer = this.timers.setTimeout(() => {\n          this.configTimer = undefined;"
+  },
+  {
+    "name": "text: not cut",
+    "file": "src/text.js",
+    "from": "if (unitsOf(text, encoding) > room) {",
+    "to": "if (false) {"
+  },
+  {
+    "name": "data: a failed save before the request ignored",
+    "file": "src/app.js",
+    "from": "unsaved: !saved,",
+    "to": "unsaved: false,"
+  },
+  {
+    "name": "data: spare budget counts every send",
+    "file": "src/app.js",
+    "from": "if (spare && !s.spare) continue;",
+    "to": ""
+  },
+  {
+    "name": "data: spare sends not marked",
+    "file": "src/app.js",
+    "from": "entry.spare = !saved;",
+    "to": ""
+  },
+  {
+    "name": "data: a list of sends that does not read accepted",
+    "file": "src/app.js",
+    "from": "if (result.status === 'ok' && !Array.isArray(data.sends)) {",
+    "to": "if (false) {"
+  },
+  {
+    "name": "data: an entry with a bad date ignored",
+    "file": "src/app.js",
+    "from": "const itemWall = goodWall ? item.wall : wall;",
+    "to": "if (!goodWall) continue;\n      const itemWall = item.wall;"
+  },
+  {
+    "name": "data: an entry with bad parts ignored",
+    "file": "src/app.js",
+    "from": "const itemWall = goodWall ? item.wall : wall;",
+    "to": "if (!goodParts) continue;\n      const itemWall = goodWall ? item.wall : wall;"
+  },
+  {
+    "name": "numbers: recipients of another type mean every number",
+    "file": "src/app.js",
+    "from": "if (rawRecipients !== undefined && rawRecipients !== null && typeof rawRecipients !== 'string')\n      throw new NotSent('bad_number');",
+    "to": ""
+  },
+  {
+    "name": "refusal: credentials not compared in applyConfig",
+    "file": "src/app.js",
+    "from": "if (before !== undefined && before !== credentialsOf(this.config) && this.refusedMark) {",
+    "to": "if (false) {"
+  },
+  {
+    "name": "send: configuration issues not read again before the request",
+    "file": "src/app.js",
+    "from": "    for (const issue of BLOCKING) if (config.issues.includes(issue)) return issue;\n    // A button",
+    "to": "    // A button"
+  },
+  {
+    "name": "send: nothing read again after the save",
+    "file": "src/app.js",
+    "from": "let late = this.blocked({",
+    "to": "let late = undefined && this.blocked({"
+  },
+  {
+    "name": "cap: SMS never reached",
+    "file": "src/app.js",
+    "from": "if (this.used(mono) + parts > config.maxPerDay) return 'cap';",
+    "to": ""
+  },
+  {
+    "name": "cap: Telnyx's part count ignored",
+    "file": "src/app.js",
+    "from": "if (parts && parts > entry.parts) entry.parts = parts;",
+    "to": ""
+  },
+  {
+    "name": "data: spare SMS budget never reached",
+    "file": "src/app.js",
+    "from": "if (this.unsafe(unsaved) && this.used(mono, true) + parts > SPARE_SMS) return 'data_unsafe';",
+    "to": ""
+  },
+  {
+    "name": "refusal: Auth ID change ignored",
+    "file": "src/config.js",
+    "from": "`${config.provider}\\n${config.authId}\\n${config.key}`",
+    "to": "`${config.provider}\\n${config.key}`"
+  },
+  {
+    "name": "refusal: provider change ignored",
+    "file": "src/config.js",
+    "from": "`${config.provider}\\n${config.authId}\\n${config.key}`",
+    "to": "`${config.authId}\\n${config.key}`"
+  },
+  {
+    "name": "secret: whole number logged",
+    "file": "src/app.js",
+    "from": "`SMS accepted by ${name} for ${mask(to)}",
+    "to": "`SMS accepted by ${name} for ${to}"
+  },
+  {
+    "name": "http: a 4xx not documented as a refusal gives the slot back",
+    "file": "src/http.js",
+    "from": "throw new SendError(status === 403 ? 'forbidden' : 'http', { status, detail, sent: unknown });",
+    "to": "throw new SendError(status === 403 ? 'forbidden' : 'http', { status, detail });"
+  },
+  {
+    "name": "http: Plivo 403 taken as a refusal",
+    "file": "src/http.js",
+    "from": "plivo: { 400: 'invalid', 401: 'refused', 404: 'http' },",
+    "to": "plivo: { 400: 'invalid', 401: 'refused', 403: 'forbidden', 404: 'http' },"
+  },
+  {
+    "name": "http: Telnyx 422 not a refusal",
+    "file": "src/http.js",
+    "from": "404: 'http', 422: 'invalid' },",
+    "to": "404: 'http' },"
+  },
+  {
+    "name": "answer: Plivo uuid not required",
+    "file": "src/http.js",
+    "from": "if (typeof id === 'string' && /^[0-9A-Za-z-]{8,64}$/.test(id)) return { id, parts: undefined };",
+    "to": "return { id, parts: undefined };"
+  },
+  {
+    "name": "answer: Telnyx failed status taken",
+    "file": "src/http.js",
+    "from": "if (id && (state === undefined || TELNYX_TAKEN.has(state))) {",
+    "to": "if (id) {"
+  },
+  {
+    "name": "answer: Telnyx id not required",
+    "file": "src/http.js",
+    "from": "if (id && (state === undefined || TELNYX_TAKEN.has(state))) {",
+    "to": "if (state === undefined || TELNYX_TAKEN.has(state)) {"
+  },
+  {
+    "name": "config: other provider's secret read",
+    "file": "src/config.js",
+    "from": "    key = text(raw[CONFIG.TELNYX_API_KEY]);",
+    "to": "    key = text(raw[CONFIG.TELNYX_API_KEY] || raw[CONFIG.PLIVO_AUTH_TOKEN]);"
+  },
+  {
+    "name": "config: Auth ID not checked",
+    "file": "src/config.js",
+    "from": "else if (!validAuthId(id)) issues.push('bad_id');",
+    "to": ""
+  },
+  {
+    "name": "config: alpha sender without Telnyx profile",
+    "file": "src/config.js",
+    "from": "    issues.push('no_profile');",
+    "to": ""
+  },
+  {
+    "name": "config: unknown provider becomes Plivo",
+    "file": "src/config.js",
+    "from": "    else issues.push('bad_provider');",
+    "to": ""
+  },
+  {
+    "name": "config: no sender accepted",
+    "file": "src/config.js",
+    "from": "if (provider === 'plivo' || !profile) issues.push('no_sender');",
+    "to": ""
+  },
+  {
+    "name": "http: Telnyx without Idempotency-Key",
+    "file": "src/http.js",
+    "from": "headers['Idempotency-Key'] = idempotencyKey;",
+    "to": ""
+  },
+  {
+    "name": "http: Telnyx error text logged",
+    "file": "src/http.js",
+    "from": "return typeof code === 'string' && /^\\d{3,6}$/.test(code) ? code : undefined;",
+    "to": "return typeof code === 'string' ? code : undefined;"
+  },
+  {
+    "name": "answer: invalid stops the next numbers",
+    "file": "src/app.js",
+    "from": "  'forbidden',\n  'rate_limited',",
+    "to": "  'forbidden',\n  'invalid',\n  'rate_limited',"
+  }
+]
