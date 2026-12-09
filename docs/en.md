@@ -15,6 +15,8 @@ providers, chosen in the configuration: [Plivo](https://www.plivo.com/) or
   "Send a test SMS" button. Nothing at start, on a reconnection, nor when you save the configuration.
 - Messages go **only to the allowed numbers** typed in the configuration.
 
+Plivo and its logo are trademarks of Plivo Inc.; Telnyx and its logo are trademarks of Telnyx LLC. This integration is unofficial and is not affiliated with, endorsed or sponsored by Plivo Inc. or Telnyx LLC.
+
 ## Before you start
 
 **Plivo**: in the [Plivo console](https://console.plivo.com/), copy the **Auth ID** and the **Auth

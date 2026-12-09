@@ -27,6 +27,8 @@ APIs: Plivo `https://api.plivo.com/v1/Account/{auth_id}/Message/` (Basic auth: A
 
 Guides: [English](docs/en.md) · [Français](docs/fr.md).
 
+Plivo and its logo are trademarks of Plivo Inc.; Telnyx and its logo are trademarks of Telnyx LLC. This integration is unofficial and is not affiliated with, endorsed or sponsored by Plivo Inc. or Telnyx LLC.
+
 ## Development
 
 ```bash

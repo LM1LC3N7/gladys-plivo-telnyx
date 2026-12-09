@@ -24,3 +24,7 @@ names of their owners, used here only to say which service is called.
 ## Runtime dependency
 
 - `@gladysassistant/integration-sdk` (Apache-2.0), the Gladys SDK.
+
+## Trademarks
+
+Plivo and its logo are trademarks of Plivo Inc.; Telnyx and its logo are trademarks of Telnyx LLC. This integration is unofficial and is not affiliated with, endorsed or sponsored by Plivo Inc. or Telnyx LLC.

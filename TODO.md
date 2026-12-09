@@ -16,6 +16,7 @@
 
 ## Decisions
 
+- Logo/trademark (2026-12-08): no logo on the cover: two providers share the module and the cover script places one logo only, so none is placed (Telnyx allows its logo, https://telnyx.com/media-kit: unaltered, clear space, black on light; Plivo states no rules, https://www.plivo.com/legal/tos/); owners read in the footers: Telnyx LLC (© Telnyx LLC 2026) and Plivo Inc. (2026 Plivo Inc.).
 - Version 0.1.0 set by hand (package.json, lock, manifest, `docker_image`)
   when leaving the template.
 - Built on gladys-clicksend (approved, same author): queue, /data, cap, pause,

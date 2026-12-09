@@ -16,6 +16,8 @@ fournisseurs, choisi dans la configuration : [Plivo](https://www.plivo.com/) ou
   la configuration.
 - Les messages ne partent **que vers les numéros autorisés** saisis dans la configuration.
 
+Plivo et son logo sont des marques de Plivo Inc. ; Telnyx et son logo sont des marques de Telnyx LLC. Cette intégration est non officielle, sans lien avec Plivo Inc. ni Telnyx LLC, et non approuvée par eux.
+
 ## Avant de commencer
 
 **Plivo** : dans la [console Plivo](https://console.plivo.com/), copiez l'**Auth ID** et l'**Auth
