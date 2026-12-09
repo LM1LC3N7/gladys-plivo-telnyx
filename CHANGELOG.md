@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-09
+
 ### Changed
 
 - Trademark notice added: Plivo and Telnyx and their logos (no logo on the cover: two providers, one logo cannot stand for both)
@@ -40,5 +42,6 @@ the notes of the version's GitHub Release.
 - Numbers masked in the logs; credentials never logged nor kept in `/data`.
 - `THIRD_PARTY_NOTICES.md`, shipped in the image with `LICENSE`.
 
-[Unreleased]: https://github.com/LM1LC3N7/gladys-plivo-telnyx/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/LM1LC3N7/gladys-plivo-telnyx/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/LM1LC3N7/gladys-plivo-telnyx/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/LM1LC3N7/gladys-plivo-telnyx/releases/tag/v0.1.1
